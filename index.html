@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bangkok Travel Route</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Prompt',sans-serif;
+}
+
+body{
+    background:#eef3ff;
+    color:#333;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(135deg,#4f46e5,#60a5fa);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+header h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:18px;
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* SEARCH BOX */
+
+.search-box{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom:40px;
+}
+
+.search-box h2{
+    margin-bottom:20px;
+    color:#4f46e5;
+}
+
+.search-box select{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:12px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+.search-box button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#4f46e5,#60a5fa);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    transform:scale(1.02);
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    color:#4f46e5;
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+.card p{
+    line-height:1.7;
+    margin-bottom:10px;
+}
+
+.tag{
+    display:inline-block;
+    background:#dbeafe;
+    color:#2563eb;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:14px;
+    margin-top:10px;
+}
+
+/* DETAIL */
+
+.detail{
+    margin-top:40px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.detail h2{
+    color:#4f46e5;
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:50px;
+    background:#4f46e5;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🚆 Bangkok Travel Route</h1>
+
+<p>
+เว็บค้นหาเส้นทางท่องเที่ยวในกรุงเทพสำหรับนักท่องเที่ยว
+</p>
+
+</header>
+
+
+<div class="container">
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<h2>🔎 ค้นหาเส้นทาง</h2>
+
+<select id="start">
+
+<option value="">-- เลือกจุดเริ่มต้น --</option>
+
+<option>สนามบินดอนเมือง</option>
+<option>สนามบินสุวรรณภูมิ</option>
+<option>วัดพระแก้ว</option>
+<option>ICONSIAM</option>
+<option>เอเชียทีค</option>
+<option>เยาวราช</option>
+<option>จตุจักร</option>
+<option>สวนลุมพินี</option>
+<option>สยามพารากอน</option>
+<option>MBK Center</option>
+<option>CentralWorld</option>
+<option>ตลาดนัดรถไฟ</option>
+<option>วัดอรุณ</option>
+<option>ถนนข้าวสาร</option>
+
+</select>
+
+
+<select id="end">
+
+<option value="">-- เลือกปลายทาง --</option>
+
+<option>วัดพระแก้ว</option>
+<option>ICONSIAM</option>
+<option>เอเชียทีค</option>
+<option>เยาวราช</option>
+<option>จตุจักร</option>
+<option>สวนลุมพินี</option>
+<option>สยามพารากอน</option>
+<option>MBK Center</option>
+<option>CentralWorld</option>
+<option>ตลาดนัดรถไฟ</option>
+<option>วัดอรุณ</option>
+<option>ถนนข้าวสาร</option>
+
+</select>
+
+<button onclick="findRoute()">
+ค้นหาเส้นทางที่ง่ายที่สุด
+</button>
+
+</div>
+
+
+<!-- GRID -->
+
+<div class="grid">
+
+<!-- 1 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>🛕 วัดพระแก้ว</h3>
+
+<p>
+วัดชื่อดังและเป็นสถานที่สำคัญทางประวัติศาสตร์ของไทย
+</p>
+
+<span class="tag">
+BTS + เดิน
+</span>
+
+</div>
+</div>
+
+
+<!-- 2 -->
+
+<div class="card">
+
+<img src="https://medias.thansettakij.com/uploads/images/md/2025/08/m5kjE4Gh6aufr2LvZL8Y.webp?x-image-process=style/md-webp">
+
+<div class="card-content">
+
+<h3>🏬 ICONSIAM</h3>
+
+<p>
+ห้างสรรพสินค้าริมแม่น้ำเจ้าพระยาที่ใหญ่และสวยงาม
+</p>
+
+<span class="tag">
+รถไฟฟ้าสายสีทอง
+</span>
+
+</div>
+</div>
+
+
+<!-- 3 -->
+
+<div class="card">
+
+<img src="https://www.ananda.co.th/blog/thegenc/wp-content/uploads/2024/08/shutterstock_549521977-825x550.jpg">
+
+<div class="card-content">
+
+<h3>🎡 เอเชียทีค</h3>
+
+<p>
+แหล่งท่องเที่ยวริมแม่น้ำ มีร้านอาหารและชิงช้าสวรรค์
+</p>
+
+<span class="tag">
+BTS + เรือ
+</span>
+
+</div>
+</div>
+
+
+<!-- 4 -->
+
+<div class="card">
+
+<img src="https://ik.imagekit.io/tvlk/blog/2025/05/pqkadyno-Mobile-11.jpg">
+
+<div class="card-content">
+
+<h3>🛍 จตุจักร</h3>
+
+<p>
+ตลาดนัดสุดฮิตที่มีสินค้านับพันร้าน
+</p>
+
+<span class="tag">
+MRT
+</span>
+
+</div>
+</div>
+
+
+<!-- 5 -->
+
+<div class="card">
+
+<img src="https://cms.dmpcdn.com/travel/2022/01/24/44595230-7cfc-11ec-8180-d928a18d70e5_webp_original.jpg">
+
+<div class="card-content">
+
+<h3>🥢 เยาวราช</h3>
+
+<p>
+ย่านของกินชื่อดังของกรุงเทพ
+</p>
+
+<span class="tag">
+MRT วัดมังกร
+</span>
+
+</div>
+</div>
+
+
+<!-- 6 -->
+
+<div class="card">
+
+<img src="https://static.thairath.co.th/media/00_A5B2930240C1E480.webp">
+
+<div class="card-content">
+
+<h3>🌳 สวนลุมพินี</h3>
+
+<p>
+สวนสาธารณะใจกลางเมืองสำหรับพักผ่อน
+</p>
+
+<span class="tag">
+MRT สีลม
+</span>
+
+</div>
+</div>
+
+
+<!-- 7 -->
+
+<div class="card">
+
+<img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/74/a1/0b/mbk-center.jpg?w=1200&h=-1&s=1">
+
+<div class="card-content">
+
+<h3>🛒 MBK Center</h3>
+
+<p>
+ศูนย์การค้าชื่อดังสำหรับสายช้อปปิ้ง
+</p>
+
+<span class="tag">
+BTS สนามกีฬา
+</span>
+
+</div>
+</div>
+
+
+<!-- 8 -->
+
+<div class="card">
+
+<img src="https://prod-assets.central.co.th/file-assets/assets/CMS/store/store-image/central-at-central-world.webp">
+
+<div class="card-content">
+
+<h3>🏙 CentralWorld</h3>
+
+<p>
+ห้างใหญ่ใจกลางกรุงเทพ
+</p>
+
+<span class="tag">
+BTS ชิดลม
+</span>
+
+</div>
+</div>
+
+
+<!-- 9 -->
+
+<div class="card">
+
+<img src="https://www.novotelbkk.com/wp-content/uploads/sites/62/2016/11/Destination-Temple-of-the-Dawn.jpg">
+
+<div class="card-content">
+
+<h3>🕌 วัดอรุณ</h3>
+
+<p>
+วัดริมแม่น้ำเจ้าพระยาที่สวยงามมาก
+</p>
+
+<span class="tag">
+เรือข้ามฟาก
+</span>
+
+</div>
+</div>
+
+
+<!-- 10 -->
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5yA3QzNawOavaapW3phIU4VHqZmudBGgBrA&s">
+
+<div class="card-content">
+
+<h3>🎉 ถนนข้าวสาร</h3>
+
+<p>
+ถนนชื่อดังสำหรับนักท่องเที่ยวต่างชาติ
+</p>
+
+<span class="tag">
+รถเมล์
+</span>
+
+</div>
+</div>
+
+
+<!-- 11 -->
+
+<div class="card">
+
+<img src="https://www.siamparagon.co.th/_next/image?url=https%3A%2F%2Fd35olvpjiryw4j.cloudfront.net%2Fpublic%2Fmedia%2F15ea2f83-cba0-47cf-bb1a-56c722e4bfa1%2F20th%20ANV-01_TH.png&w=3840&q=75">
+
+<div class="card-content">
+
+<h3>🛍 สยามพารากอน</h3>
+
+<p>
+ห้างหรูและศูนย์รวมวัยรุ่น
+</p>
+
+<span class="tag">
+BTS สยาม
+</span>
+
+</div>
+</div>
+
+
+<!-- 12 -->
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGRyo8TcxU0jmLNmy6KaugE2sleEN51gpm1w&s">
+
+<div class="card-content">
+
+<h3>🚂 ตลาดนัดรถไฟ</h3>
+
+<p>
+ตลาดกลางคืนยอดฮิตของวัยรุ่น
+</p>
+
+<span class="tag">
+MRT ศรีนครินทร์
+</span>
+
+</div>
+</div>
+
+</div>
+
+
+<!-- DETAIL -->
+
+<div class="detail">
+
+<h2>📌 รายละเอียดเส้นทาง</h2>
+
+<p id="result1">
+เลือกต้นทางและปลายทาง
+</p>
+
+<p id="result2"></p>
+
+<p id="result3"></p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+© 2026 Bangkok Travel Route
+
+</footer>
+
+
+
+<script>
+
+
+function findRoute(){
+
+    let start =
+    document.getElementById("start").value;
+
+    let end =
+    document.getElementById("end").value;
+
+    if(start === "" || end === ""){
+
+        alert("กรุณาเลือกสถานที่");
+
+        return;
+    }
+
+    let route = "";
+    let duration = "";
+
+
+
+    /* ดอนเมือง */
+
+    if(start === "สนามบินดอนเมือง" && end === "วัดพระแก้ว"){
+
+        route =
+        "🚆 รถไฟฟ้าสายสีแดง → บางซื่อ → MRT สนามไชย → เดิน 10 นาที";
+
+        duration = "⏱ ประมาณ 55 นาที";
+    }
+
+    else if(start === "สนามบินดอนเมือง" && end === "ICONSIAM"){
+
+        route =
+        "🚆 รถไฟฟ้าสายสีแดง → BTS กรุงธนบุรี → สายสีทอง";
+
+        duration = "⏱ ประมาณ 50 นาที";
+    }
+
+    else if(start === "สนามบินดอนเมือง" && end === "เยาวราช"){
+
+        route =
+        "🚆 รถไฟฟ้าสายสีแดง → MRT วัดมังกร";
+
+        duration = "⏱ ประมาณ 45 นาที";
+    }
+
+
+
+    /* สุวรรณภูมิ */
+
+    else if(start === "สนามบินสุวรรณภูมิ" && end === "สยามพารากอน"){
+
+        route =
+        "🚆 Airport Rail Link → BTS พญาไท → BTS สยาม";
+
+        duration = "⏱ ประมาณ 40 นาที";
+    }
+
+    else if(start === "สนามบินสุวรรณภูมิ" && end === "CentralWorld"){
+
+        route =
+        "🚆 Airport Rail Link → BTS ชิดลม";
+
+        duration = "⏱ ประมาณ 42 นาที";
+    }
+
+    else if(start === "สนามบินสุวรรณภูมิ" && end === "จตุจักร"){
+
+        route =
+        "🚆 Airport Rail Link → MRT จตุจักร";
+
+        duration = "⏱ ประมาณ 50 นาที";
+    }
+
+
+
+    /* สถานที่ทั่วไป */
+
+    else if(start === "ICONSIAM" && end === "เอเชียทีค"){
+
+        route =
+        "🚤 เรือเจ้าพระยา → เอเชียทีค";
+
+        duration = "⏱ ประมาณ 20 นาที";
+    }
+
+    else if(start === "สยามพารากอน" && end === "MBK Center"){
+
+        route =
+        "🚶 เดินผ่าน Skywalk";
+
+        duration = "⏱ ประมาณ 10 นาที";
+    }
+
+    else if(start === "เยาวราช" && end === "วัดอรุณ"){
+
+        route =
+        "🚆 MRT วัดมังกร → ท่าเรือ → เรือข้ามฟาก";
+
+        duration = "⏱ ประมาณ 25 นาที";
+    }
+
+    else if(start === "จตุจักร" && end === "สวนลุมพินี"){
+
+        route =
+        "🚆 MRT จตุจักร → MRT สีลม";
+
+        duration = "⏱ ประมาณ 20 นาที";
+    }
+
+    else if(start === "CentralWorld" && end === "ถนนข้าวสาร"){
+
+        route =
+        "🚌 รถเมล์หรือแท็กซี่";
+
+        duration = "⏱ ประมาณ 30 นาที";
+    }
+
+    else{
+
+        route =
+        "🚆 ใช้ BTS / MRT และรถสาธารณะ";
+
+        duration = "⏱ ประมาณ 30 - 60 นาที";
+    }
+
+
+
+    /* แสดงผล */
+
+    document.getElementById("result1").innerHTML =
+    "📍 จุดเริ่มต้น: " + start;
+
+    document.getElementById("result2").innerHTML =
+    "🏁 จุดหมายปลายทาง: " + end;
+
+    document.getElementById("result3").innerHTML =
+    "🛣 วิธีการเดินทาง: " + route +
+    "<br><br>" +
+    duration;
+}
+
+
+</script>
+
+</body>
+</html>
